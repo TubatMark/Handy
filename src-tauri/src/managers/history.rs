@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use specta::Type;
 use std::fs;
 use std::path::PathBuf;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 use tauri_specta::Event;
 
 use crate::language_detection::{LanguageDecision, LanguageSource};
@@ -108,6 +108,17 @@ impl HistoryManager {
         if !recordings_dir.exists() {
             fs::create_dir_all(&recordings_dir)?;
             debug!("Created recordings directory: {:?}", recordings_dir);
+        }
+
+        // Handy M4rk: tauri.conf.json gives the asset protocol an empty scope
+        // (upstream allows "**", the whole disk: cjpais/Handy#1384). History
+        // playback only needs this folder, so allow just it, at its real
+        // location (portable mode moves it).
+        if let Err(e) = app_handle
+            .asset_protocol_scope()
+            .allow_directory(&recordings_dir, true)
+        {
+            log::warn!("Could not allow recordings dir in asset scope: {e}");
         }
 
         let manager = Self {

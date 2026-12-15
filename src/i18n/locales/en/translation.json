@@ -744,7 +744,7 @@
       "updateChecks": {
         "label": "Check for Updates",
         "description": "Automatically check for new versions of Handy",
-        "lockedDescription": "Disabled by system configuration (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Handy M4rk does not auto-update. Pull new versions from GitHub instead."
       },
       "whatsNewPreview": {
         "title": "Preview What's New",
